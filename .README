@@ -1,0 +1,11 @@
+# CSE482 Lab Project — Cucumber BDD (Task 1)
+
+## Setup
+- Java 17+
+- Maven 3.9+
+- Dependencies managed in `pom.xml` (`cucumber-java`, `cucumber-junit-platform-engine`, `junit-platform-suite`, `junit-jupiter`)
+
+## Run Commands
+- Reload Maven dependencies and run tests:
+  ```bash
+  mvn clean test
