@@ -51,23 +51,7 @@ Feature: Shopping Cart
     Then the subtotal should be $54.00
     And the shipping cost should be 0.00
 
-  Scenario: Refuse zero quantity
-    Given the customer has an empty cart
-    When the customer adds 0 "Pen"
-    Then the error message should be "Quantity must be at least 1"
-
-  Scenario: Refuse adding an eleventh unit
-    Given the customer has an empty cart
-    When the customer adds 10 "Pen"
-    And the customer adds 1 "Pen"
-    Then the error message should be "Cannot exceed maximum quantity of 10 for Pen"
-
-  Scenario: Removed item must not appear in the cart
-    Given the customer has an empty cart
-    When the customer adds 1 "Headphones"
-    And the customer removes "Headphones"
-    But the cart should not contain "Headphones"
-
+Rule: Cart mutations and totals
   @regression
   Scenario: Add multiple items using a data table
     When the customer adds these items:
@@ -96,3 +80,24 @@ Feature: Shopping Cart
       | 1          | 0        | 0        | NOPE      | $60.00           | $0.00            |
       | 0          | 1        | 1        | SAVE10    | $40.50           | $5.00            |
       | 0          | 1        | 2        | SAVE10    | $45.00           | $5.00            |
+
+  @negative
+  Scenario: Refuse zero quantity
+    Given the customer has an empty cart
+    When the customer adds 0 "Pen"
+    Then the error message should be "Quantity must be at least 1"
+
+Rule: Error rules
+  @negative
+  Scenario: Refuse adding an eleventh unit
+    Given the customer has an empty cart
+    When the customer adds 10 "Pen"
+    And the customer adds 1 "Pen"
+    Then the error message should be "Cannot exceed maximum quantity of 10 for Pen"
+
+  @negative
+  Scenario: Removed item must not appear in the cart
+    Given the customer has an empty cart
+    When the customer adds 1 "Headphones"
+    And the customer removes "Headphones"
+    Then the cart should not contain "Headphones"
